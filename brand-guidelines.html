@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkPulse Pro — Brand Guidelines</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-primary: #7C3AED;
+    --color-dark: #1E1B4B;
+    --color-mid: #312E81;
+    --color-brand-700: #5B21B6;
+    --color-light: #A78BFA;
+    --color-violet: #C4B5FD;
+    --color-surface: #F8F7FF;
+    --color-brand-200: #DDD6FE;
+    --color-brand-100: #EDE9FE;
+    --color-success: #10B981;
+    --color-warning: #F59E0B;
+    --color-danger: #EF4444;
+    --color-text: #1E1B4B;
+    --color-muted: #64748B;
+    --gradient-primary: linear-gradient(135deg, #7C3AED, #5B21B6);
+    --gradient-hero: linear-gradient(145deg, #1E1B4B, #312E81);
+    --gradient-text: linear-gradient(135deg, #A78BFA, #C4B5FD);
+    --glass-light: rgba(255,255,255,0.60);
+    --glass-border: rgba(255,255,255,0.85);
+    --glass-shadow: 0 8px 32px rgba(124,58,237,0.10);
+    --radius-card: 22px;
+    --radius-pill: 50px;
+    --font-heading: 'Inter', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background: var(--color-surface);
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 240px;
+    min-height: 100vh;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(124,58,237,0.12);
+    padding: 32px 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+    z-index: 100;
+  }
+  .sidebar-logo {
+    padding: 0 24px 32px;
+    border-bottom: 1px solid rgba(124,58,237,0.10);
+    margin-bottom: 24px;
+  }
+  .sidebar-logo .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--gradient-primary);
+    border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-bottom: 8px;
+    box-shadow: 0 4px 16px rgba(124,58,237,0.3);
+  }
+  .sidebar-logo .logo-name {
+    font-family: var(--font-heading);
+    font-weight: 700; font-size: 18px; color: var(--color-text);
+    display: block;
+  }
+  .sidebar-logo .logo-sub {
+    font-size: 11px; color: var(--color-muted);
+    letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .sidebar nav a {
+    display: block; padding: 10px 24px;
+    font-size: 13px; font-weight: 500; color: var(--color-muted);
+    text-decoration: none; border-left: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  .sidebar nav a:hover, .sidebar nav a.active {
+    color: var(--color-primary);
+    border-left-color: var(--color-primary);
+    background: rgba(124,58,237,0.06);
+  }
+  .sidebar nav .nav-section {
+    font-size: 10px; font-weight: 600; color: var(--color-muted);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 20px 24px 6px;
+  }
+
+  /* Main */
+  main { flex: 1; overflow-x: hidden; }
+
+  /* Sections */
+  section {
+    padding: 80px 64px;
+    border-bottom: 1px solid rgba(124,58,237,0.08);
+    scroll-margin-top: 32px;
+  }
+  section:nth-child(even) { background: rgba(237,233,254,0.2); }
+
+  .section-label {
+    font-size: 11px; font-weight: 600; color: var(--color-primary);
+    letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--font-heading); font-weight: 800; font-size: 36px;
+    color: var(--color-text); line-height: 1.15; margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 16px; color: var(--color-muted); max-width: 560px;
+    line-height: 1.7; margin-bottom: 48px;
+  }
+
+  /* Cover */
+  #cover {
+    background: var(--gradient-hero);
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    position: relative; overflow: hidden; padding: 80px 64px;
+  }
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); pointer-events: none;
+  }
+  .orb1 { width: 400px; height: 400px; background: rgba(124,58,237,0.25); top: -100px; right: -100px; animation: blob1 12s ease-in-out infinite; }
+  .orb2 { width: 300px; height: 300px; background: rgba(91,33,182,0.2); bottom: -50px; left: -80px; animation: blob2 9s ease-in-out infinite; }
+  .orb3 { width: 250px; height: 250px; background: rgba(167,139,250,0.15); top: 40%; right: 10%; animation: blob3 15s ease-in-out infinite; }
+  @keyframes blob1 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-30px,20px) scale(1.08)} }
+  @keyframes blob2 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(20px,-25px) scale(1.05)} }
+  @keyframes blob3 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-15px,30px) scale(1.1)} }
+
+  .cover-icon {
+    width: 80px; height: 80px; background: var(--gradient-primary);
+    border-radius: 24px; margin: 0 auto 24px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 16px 48px rgba(124,58,237,0.45);
+    position: relative; z-index: 1;
+  }
+  .cover-title {
+    font-family: var(--font-heading); font-weight: 800; font-size: 48px;
+    color: white; z-index: 1; position: relative; margin-bottom: 12px;
+  }
+  .cover-title span { background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .cover-sub { color: rgba(255,255,255,0.5); font-size: 16px; z-index: 1; position: relative; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* Color swatches */
+  .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); gap: 16px; margin-bottom: 40px; }
+  .swatch { border-radius: 16px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+  .swatch-color { height: 96px; }
+  .swatch-info { padding: 12px; background: white; }
+  .swatch-name { font-weight: 600; font-size: 13px; color: var(--color-text); }
+  .swatch-hex { font-size: 11px; color: var(--color-muted); font-family: var(--font-mono); margin-top: 2px; }
+  .gradient-swatch { height: 96px; border-radius: 12px; margin-bottom: 16px; }
+
+  /* Typography table */
+  .type-table { width: 100%; border-collapse: collapse; }
+  .type-table th { text-align: left; font-size: 11px; font-weight: 600; color: var(--color-muted); letter-spacing: 0.1em; text-transform: uppercase; padding: 0 0 12px; border-bottom: 1px solid rgba(124,58,237,0.12); }
+  .type-table td { padding: 20px 0; border-bottom: 1px solid rgba(124,58,237,0.06); vertical-align: middle; }
+  .type-table td:first-child { width: 120px; font-size: 12px; font-weight: 600; color: var(--color-muted); }
+  .type-table td:nth-child(2) { width: 300px; }
+  .type-specs { font-size: 11px; color: var(--color-muted); margin-top: 4px; font-family: var(--font-mono); }
+
+  /* Spacing */
+  .spacing-grid { display: flex; flex-direction: column; gap: 12px; }
+  .spacing-row { display: flex; align-items: center; gap: 16px; }
+  .spacing-bar { height: 32px; background: var(--gradient-primary); border-radius: 4px; opacity: 0.7; }
+  .spacing-label { font-size: 12px; color: var(--color-muted); width: 40px; font-family: var(--font-mono); }
+  .spacing-token { font-size: 12px; font-family: var(--font-mono); color: var(--color-primary); }
+
+  /* Components */
+  .component-grid { display: flex; flex-direction: column; gap: 48px; }
+  .comp-group-title { font-family: var(--font-heading); font-weight: 700; font-size: 18px; color: var(--color-text); margin-bottom: 20px; }
+  .comp-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+
+  /* Buttons */
+  .btn {
+    padding: 13px 28px; border-radius: var(--radius-pill); font-family: var(--font-body);
+    font-weight: 600; font-size: 14px; cursor: pointer; border: none;
+    transition: transform 0.2s, box-shadow 0.2s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary {
+    background: var(--gradient-primary); color: white;
+    box-shadow: 0 8px 32px rgba(124,58,237,0.35), inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(0,0,0,0.1);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(124,58,237,0.48), inset 0 1px 0 rgba(255,255,255,0.3); }
+  .btn-secondary {
+    background: rgba(124,58,237,0.08); color: var(--color-primary);
+    border: 1.5px solid rgba(124,58,237,0.25);
+  }
+  .btn-secondary:hover { background: rgba(124,58,237,0.14); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent; color: var(--color-text);
+    border: 1.5px solid rgba(30,27,75,0.15);
+  }
+  .btn-ghost:hover { background: rgba(30,27,75,0.04); }
+  .btn-sm { padding: 9px 20px; font-size: 13px; }
+  .btn-icon { padding: 12px; border-radius: 14px; background: var(--gradient-primary); color: white; border: none; cursor: pointer; box-shadow: 0 4px 16px rgba(124,58,237,0.3); transition: transform 0.2s; }
+  .btn-icon:hover { transform: translateY(-2px) scale(1.05); }
+
+  /* Glass cards */
+  .glass-card {
+    background: var(--glass-light); backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px); border: 1px solid var(--glass-border);
+    border-radius: var(--radius-card); box-shadow: var(--glass-shadow); padding: 24px;
+  }
+  .glass-card-dark {
+    background: rgba(255,255,255,0.06); backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius-card); padding: 24px; color: white;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; border-radius: 9999px; font-size: 12px; font-weight: 600;
+  }
+  .badge-active { background: rgba(124,58,237,0.12); color: #6D28D9; border: 1px solid rgba(124,58,237,0.25); }
+  .badge-approved { background: rgba(16,185,129,0.12); color: #059669; border: 1px solid rgba(16,185,129,0.3); }
+  .badge-pending { background: rgba(245,158,11,0.12); color: #D97706; border: 1px solid rgba(245,158,11,0.3); }
+  .badge-rejected { background: rgba(239,68,68,0.10); color: #DC2626; border: 1px solid rgba(239,68,68,0.25); }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  /* Toggle */
+  .toggle-wrap { display: flex; align-items: center; gap: 12px; }
+  .toggle {
+    width: 48px; height: 28px; border-radius: 14px; background: rgba(124,58,237,0.18);
+    position: relative; cursor: pointer; transition: background 0.25s; border: none;
+  }
+  .toggle.on { background: var(--gradient-primary); }
+  .toggle::after {
+    content: ''; position: absolute; top: 3px; left: 3px;
+    width: 22px; height: 22px; border-radius: 50%; background: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15); transition: transform 0.25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .toggle.on::after { transform: translateX(20px); }
+  .toggle-label { font-size: 14px; color: var(--color-text); font-weight: 500; }
+
+  /* Progress bars */
+  .progress-wrap { max-width: 340px; }
+  .progress-label { font-size: 13px; font-weight: 600; color: var(--color-text); margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .progress-track { height: 8px; background: rgba(124,58,237,0.12); border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 4px; background: var(--gradient-primary); box-shadow: 0 0 10px rgba(124,58,237,0.4); transition: width 0.5s ease; }
+
+  /* Dark demo bg */
+  .dark-demo-bg { background: var(--gradient-hero); border-radius: 20px; padding: 32px; position: relative; overflow: hidden; }
+
+  /* Glassmorphism rules */
+  .glass-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .rule-card { border-radius: 16px; padding: 24px; }
+  .rule-do { background: rgba(16,185,129,0.07); border: 1.5px solid rgba(16,185,129,0.22); }
+  .rule-dont { background: rgba(239,68,68,0.06); border: 1.5px solid rgba(239,68,68,0.18); }
+  .rule-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+  .rule-do .rule-tag { color: #059669; }
+  .rule-dont .rule-tag { color: #DC2626; }
+  .rule-card ul { padding-left: 16px; }
+  .rule-card li { font-size: 13px; color: var(--color-text); line-height: 1.8; }
+  .rule-card code { font-size: 11px; background: rgba(0,0,0,0.06); padding: 2px 6px; border-radius: 4px; font-family: var(--font-mono); }
+
+  /* Tone */
+  .tone-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .tone-card { background: white; border-radius: 16px; padding: 24px; box-shadow: 0 4px 16px rgba(124,58,237,0.08); }
+  .tone-adj { font-family: var(--font-heading); font-weight: 700; font-size: 20px; color: var(--color-primary); margin-bottom: 16px; }
+  .tone-row { margin-bottom: 12px; }
+  .tone-do { font-size: 13px; color: #059669; font-weight: 500; margin-bottom: 2px; }
+  .tone-dont { font-size: 13px; color: var(--color-muted); text-decoration: line-through; }
+
+  /* Do/Don't */
+  .dd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .dd-col-title { font-family: var(--font-heading); font-weight: 700; font-size: 22px; margin-bottom: 20px; }
+  .dd-do .dd-col-title { color: #059669; }
+  .dd-dont .dd-col-title { color: #DC2626; }
+  .dd-item { display: flex; gap: 12px; margin-bottom: 16px; align-items: flex-start; }
+  .dd-icon { width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; margin-top: 1px; }
+  .dd-do .dd-icon { background: rgba(16,185,129,0.14); color: #059669; }
+  .dd-dont .dd-icon { background: rgba(239,68,68,0.10); color: #DC2626; }
+  .dd-text { font-size: 14px; color: var(--color-text); line-height: 1.6; }
+
+  /* Brand Story */
+  .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .story-card { background: white; border-radius: 20px; padding: 32px; box-shadow: 0 4px 20px rgba(124,58,237,0.08); }
+  .story-card-title { font-family: var(--font-heading); font-weight: 700; font-size: 16px; color: var(--color-text); margin-bottom: 12px; }
+  .story-card-body { font-size: 14px; color: var(--color-muted); line-height: 1.8; }
+  .personality-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .ptag { padding: 8px 16px; border-radius: 9999px; font-size: 13px; font-weight: 600; background: rgba(124,58,237,0.08); color: var(--color-primary); border: 1px solid rgba(124,58,237,0.2); }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    section { padding: 60px 24px; }
+    .glass-rules, .tone-grid, .dd-grid, .story-grid { grid-template-columns: 1fr; }
+    .color-grid { grid-template-columns: repeat(2,1fr); }
+    .cover-title { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <span style="font-family:'Inter',sans-serif;font-weight:800;font-size:14px;color:white;letter-spacing:-0.5px;">WP</span>
+    </div>
+    <span class="logo-name">WorkPulse Pro</span>
+    <span class="logo-sub">Brand Guidelines</span>
+  </div>
+  <nav>
+    <div class="nav-section">Identity</div>
+    <a href="#cover">Overview</a>
+    <a href="#story">Brand Story</a>
+    <div class="nav-section">Visual</div>
+    <a href="#colors">Color System</a>
+    <a href="#typography">Typography</a>
+    <a href="#spacing">Spacing</a>
+    <a href="#components">Components</a>
+    <a href="#glass">Glassmorphism</a>
+    <div class="nav-section">Voice</div>
+    <a href="#imagery">Imagery</a>
+    <a href="#tone">Tone of Voice</a>
+    <a href="#dos">Do's &amp; Don'ts</a>
+  </nav>
+</aside>
+
+<main>
+
+<!-- Cover -->
+<section id="cover">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="cover-icon">
+    <span style="font-family:'Inter',sans-serif;font-weight:800;font-size:26px;color:white;letter-spacing:-1px;">WP</span>
+  </div>
+  <h1 class="cover-title"><span>WorkPulse Pro</span></h1>
+  <p class="cover-sub">Brand Guidelines · 2026</p>
+</section>
+
+<!-- Brand Story -->
+<section id="story">
+  <div class="section-label">01 — Identity</div>
+  <h2 class="section-title">Brand Story</h2>
+  <p class="section-sub">WorkPulse Pro exists where team operations meet human experience — where running a workforce becomes something purposeful, intelligent, and frictionless.</p>
+  <div class="story-grid">
+    <div class="story-card">
+      <div class="story-card-title">Mission</div>
+      <div class="story-card-body">To give every team — from 5 to 500 — a single intelligent platform where HR, projects, attendance, payroll, and CRM work in harmony, without enterprise complexity.</div>
+    </div>
+    <div class="story-card">
+      <div class="story-card-title">Tagline</div>
+      <div class="story-card-body" style="font-family:'Inter',sans-serif;font-weight:700;font-size:20px;color:#1E1B4B;">"Work Smarter. Pulse Stronger."</div>
+      <div class="story-card-body" style="margin-top:12px;">Alternatives: "Your team, one platform." · "Where work flows."</div>
+    </div>
+    <div class="story-card">
+      <div class="story-card-title">Visual Metaphor</div>
+      <div class="story-card-body">A live pulse on a dark screen — steady, rhythmic, data-driven. The interface feels like a mission control centre for modern work: purposeful, always on, quietly powerful.</div>
+    </div>
+    <div class="story-card">
+      <div class="story-card-title">Brand Personality</div>
+      <div class="personality-tags">
+        <span class="ptag">Confident</span>
+        <span class="ptag">Trustworthy</span>
+        <span class="ptag">Data-driven</span>
+        <span class="ptag">Modern</span>
+        <span class="ptag">Human</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Colors -->
+<section id="colors">
+  <div class="section-label">02 — Visual</div>
+  <h2 class="section-title">Color System</h2>
+  <p class="section-sub">A deep-purple palette that signals authority and intelligence. Purposeful, legible, and built for both light and dark contexts.</p>
+
+  <h3 style="font-family:var(--font-heading);font-size:16px;font-weight:700;margin-bottom:20px;">Primary Palette</h3>
+  <div class="color-grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#7C3AED;"></div>
+      <div class="swatch-info"><div class="swatch-name">Primary Purple</div><div class="swatch-hex">#7C3AED — brand-600</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#1E1B4B;"></div>
+      <div class="swatch-info"><div class="swatch-name">Dark</div><div class="swatch-hex">#1E1B4B — brand-950</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#312E81;"></div>
+      <div class="swatch-info"><div class="swatch-name">Mid Dark</div><div class="swatch-hex">#312E81 — brand-900</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#A78BFA;"></div>
+      <div class="swatch-info"><div class="swatch-name">Light Purple</div><div class="swatch-hex">#A78BFA — brand-400</div></div>
+    </div>
+  </div>
+
+  <h3 style="font-family:var(--font-heading);font-size:16px;font-weight:700;margin:8px 0 20px;">Accent & Surface</h3>
+  <div class="color-grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#C4B5FD;"></div>
+      <div class="swatch-info"><div class="swatch-name">Violet</div><div class="swatch-hex">#C4B5FD — brand-300</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F8F7FF;border:1px solid #EDE9FE;"></div>
+      <div class="swatch-info"><div class="swatch-name">Surface</div><div class="swatch-hex">#F8F7FF — app bg</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#EDE9FE;"></div>
+      <div class="swatch-info"><div class="swatch-name">Brand 100</div><div class="swatch-hex">#EDE9FE — hover/badge</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#DDD6FE;"></div>
+      <div class="swatch-info"><div class="swatch-name">Brand 200</div><div class="swatch-hex">#DDD6FE — borders</div></div>
+    </div>
+  </div>
+
+  <h3 style="font-family:var(--font-heading);font-size:16px;font-weight:700;margin:32px 0 20px;">Semantic Colors</h3>
+  <div class="color-grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#10B981;"></div>
+      <div class="swatch-info"><div class="swatch-name">Success</div><div class="swatch-hex">#10B981</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F59E0B;"></div>
+      <div class="swatch-info"><div class="swatch-name">Warning</div><div class="swatch-hex">#F59E0B</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#EF4444;"></div>
+      <div class="swatch-info"><div class="swatch-name">Danger</div><div class="swatch-hex">#EF4444</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#1E1B4B;"></div>
+      <div class="swatch-info"><div class="swatch-name">Text Dark</div><div class="swatch-hex">#1E1B4B</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#64748B;"></div>
+      <div class="swatch-info"><div class="swatch-name">Text Muted</div><div class="swatch-hex">#64748B</div></div>
+    </div>
+  </div>
+
+  <h3 style="font-family:var(--font-heading);font-size:16px;font-weight:700;margin:32px 0 20px;">Gradients</h3>
+  <div class="gradient-swatch" style="background:linear-gradient(135deg,#7C3AED,#5B21B6);"></div>
+  <p style="font-size:12px;color:var(--color-muted);margin-bottom:24px;font-family:var(--font-mono);">linear-gradient(135deg, #7C3AED, #5B21B6) — Primary (buttons, CTAs)</p>
+  <div class="gradient-swatch" style="background:linear-gradient(145deg,#1E1B4B,#312E81);"></div>
+  <p style="font-size:12px;color:var(--color-muted);margin-bottom:24px;font-family:var(--font-mono);">linear-gradient(145deg, #1E1B4B, #312E81) — Hero Background (dark sections)</p>
+  <div class="gradient-swatch" style="background:linear-gradient(135deg,#A78BFA,#C4B5FD);display:flex;align-items:center;justify-content:center;">
+    <span style="font-family:'Inter',sans-serif;font-weight:800;font-size:28px;background:linear-gradient(135deg,#A78BFA,#C4B5FD);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.3));">Gradient Text</span>
+  </div>
+  <p style="font-size:12px;color:var(--color-muted);font-family:var(--font-mono);">linear-gradient(135deg, #A78BFA, #C4B5FD) — Gradient text (-webkit-background-clip)</p>
+</section>
+
+<!-- Typography -->
+<section id="typography">
+  <div class="section-label">03 — Visual</div>
+  <h2 class="section-title">Typography</h2>
+  <p class="section-sub">Inter at 700–800 weight brings precision and authority to headlines. JetBrains Mono grounds data, IDs, and numeric values.</p>
+  <table class="type-table">
+    <thead>
+      <tr><th>Scale</th><th>Sample</th><th>Specs</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Display</td>
+        <td><span style="font-family:'Inter',sans-serif;font-weight:800;font-size:48px;line-height:1.1;color:#1E1B4B;">Pulse.</span></td>
+        <td><div class="type-specs">Inter 800 · 48px · lh 1.1</div></td>
+      </tr>
+      <tr>
+        <td>H1</td>
+        <td><span style="font-family:'Inter',sans-serif;font-weight:700;font-size:36px;line-height:1.2;color:#1E1B4B;">Work Smarter.</span></td>
+        <td><div class="type-specs">Inter 700 · 36px · lh 1.2</div></td>
+      </tr>
+      <tr>
+        <td>H2</td>
+        <td><span style="font-family:'Inter',sans-serif;font-weight:700;font-size:24px;color:#1E1B4B;">Team Overview</span></td>
+        <td><div class="type-specs">Inter 700 · 24px · lh 1.3</div></td>
+      </tr>
+      <tr>
+        <td>H3</td>
+        <td><span style="font-family:'Inter',sans-serif;font-weight:600;font-size:18px;color:#1E1B4B;">Leave Approvals</span></td>
+        <td><div class="type-specs">Inter 600 · 18px · lh 1.4</div></td>
+      </tr>
+      <tr>
+        <td>Body</td>
+        <td><span style="font-family:'Inter',sans-serif;font-size:15px;line-height:1.7;color:#1E1B4B;">Alex has submitted a leave request for 3 days starting Monday. Review and approve before Friday.</span></td>
+        <td><div class="type-specs">Inter 400 · 15px · lh 1.7</div></td>
+      </tr>
+      <tr>
+        <td>Body Bold</td>
+        <td><span style="font-family:'Inter',sans-serif;font-size:15px;font-weight:600;color:#1E1B4B;">Payroll Run · In Progress</span></td>
+        <td><div class="type-specs">Inter 600 · 15px</div></td>
+      </tr>
+      <tr>
+        <td>Caption</td>
+        <td><span style="font-family:'Inter',sans-serif;font-size:12px;color:#64748B;">Last clocked in · 09:02 AM</span></td>
+        <td><div class="type-specs">Inter 400 · 12px · color muted</div></td>
+      </tr>
+      <tr>
+        <td>Label</td>
+        <td><span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#7C3AED;">LEAVE MANAGEMENT</span></td>
+        <td><div class="type-specs">Inter 600 · 11px · UC · ls 0.12em · primary</div></td>
+      </tr>
+      <tr>
+        <td>Mono</td>
+        <td><span style="font-family:'JetBrains Mono',monospace;font-weight:400;font-size:14px;color:#1E1B4B;">EMP-00412 · $4,250.00</span></td>
+        <td><div class="type-specs">JetBrains Mono 400 · 14px · data/IDs/amounts</div></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- Spacing -->
+<section id="spacing">
+  <div class="section-label">04 — Visual</div>
+  <h2 class="section-title">Spacing System</h2>
+  <p class="section-sub">Built on an 8px base grid. Every measurement is a multiple of 4px for clean optical alignment.</p>
+  <div class="spacing-grid">
+    <div class="spacing-row"><div class="spacing-label">4px</div><div class="spacing-bar" style="width:4px;"></div><div class="spacing-token">--space-1</div></div>
+    <div class="spacing-row"><div class="spacing-label">8px</div><div class="spacing-bar" style="width:8px;"></div><div class="spacing-token">--space-2</div></div>
+    <div class="spacing-row"><div class="spacing-label">12px</div><div class="spacing-bar" style="width:12px;"></div><div class="spacing-token">--space-3</div></div>
+    <div class="spacing-row"><div class="spacing-label">16px</div><div class="spacing-bar" style="width:16px;"></div><div class="spacing-token">--space-4</div></div>
+    <div class="spacing-row"><div class="spacing-label">20px</div><div class="spacing-bar" style="width:20px;"></div><div class="spacing-token">--space-5</div></div>
+    <div class="spacing-row"><div class="spacing-label">24px</div><div class="spacing-bar" style="width:24px;"></div><div class="spacing-token">--space-6</div></div>
+    <div class="spacing-row"><div class="spacing-label">32px</div><div class="spacing-bar" style="width:32px;"></div><div class="spacing-token">--space-8</div></div>
+    <div class="spacing-row"><div class="spacing-label">40px</div><div class="spacing-bar" style="width:40px;"></div><div class="spacing-token">--space-10</div></div>
+    <div class="spacing-row"><div class="spacing-label">48px</div><div class="spacing-bar" style="width:48px;"></div><div class="spacing-token">--space-12</div></div>
+    <div class="spacing-row"><div class="spacing-label">64px</div><div class="spacing-bar" style="width:64px;"></div><div class="spacing-token">--space-16</div></div>
+  </div>
+  <div style="margin-top:40px;">
+    <h3 style="font-family:var(--font-heading);font-size:16px;font-weight:700;margin-bottom:16px;">Border Radius</h3>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;">
+      <div style="text-align:center;"><div style="width:48px;height:48px;background:var(--gradient-primary);border-radius:8px;margin:0 auto 8px;"></div><div style="font-size:11px;color:var(--color-muted);">8px<br>Small</div></div>
+      <div style="text-align:center;"><div style="width:56px;height:56px;background:var(--gradient-primary);border-radius:14px;margin:0 auto 8px;"></div><div style="font-size:11px;color:var(--color-muted);">14px<br>Icon</div></div>
+      <div style="text-align:center;"><div style="width:64px;height:64px;background:var(--gradient-primary);border-radius:22px;margin:0 auto 8px;"></div><div style="font-size:11px;color:var(--color-muted);">22px<br>Card</div></div>
+      <div style="text-align:center;"><div style="width:80px;height:48px;background:var(--gradient-primary);border-radius:50px;margin:0 auto 8px;"></div><div style="font-size:11px;color:var(--color-muted);">50px<br>Pill</div></div>
+      <div style="text-align:center;"><div style="width:80px;height:48px;background:var(--gradient-primary);border-radius:9999px;margin:0 auto 8px;"></div><div style="font-size:11px;color:var(--color-muted);">9999px<br>Full Pill</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Components -->
+<section id="components">
+  <div class="section-label">05 — Visual</div>
+  <h2 class="section-title">Component Library</h2>
+  <p class="section-sub">Live component demos. All interactive — click toggles, hover buttons.</p>
+  <div class="component-grid">
+
+    <div>
+      <div class="comp-group-title">Buttons</div>
+      <div class="comp-row">
+        <button class="btn btn-primary">Save Changes</button>
+        <button class="btn btn-secondary">View Report</button>
+        <button class="btn btn-ghost">Cancel</button>
+        <button class="btn btn-primary btn-sm">Approve</button>
+        <button class="btn-icon" title="Add employee">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <div class="comp-group-title">Glass Cards</div>
+      <div class="comp-row" style="align-items:stretch;">
+        <div class="glass-card" style="flex:1;max-width:280px;background:linear-gradient(145deg,#F8F7FF,#EDE9FE);">
+          <div style="font-size:11px;font-weight:600;color:#7C3AED;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;">Light Theme</div>
+          <div style="font-family:'Inter',sans-serif;font-weight:700;font-size:18px;color:#1E1B4B;margin-bottom:4px;">Team Overview</div>
+          <div style="font-size:13px;color:#64748B;">12 employees · 3 on leave</div>
+        </div>
+        <div class="dark-demo-bg" style="flex:1;max-width:280px;">
+          <div class="glass-card-dark">
+            <div style="font-size:11px;font-weight:600;color:rgba(167,139,250,0.85);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;">Dark Theme</div>
+            <div style="font-family:'Inter',sans-serif;font-weight:700;font-size:18px;margin-bottom:4px;">Payroll Run</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.5);">Ready to submit · 14 employees</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="comp-group-title">Status Badges</div>
+      <div class="comp-row">
+        <span class="badge badge-active"><span class="badge-dot"></span>Active</span>
+        <span class="badge badge-approved"><span class="badge-dot"></span>Approved</span>
+        <span class="badge badge-pending"><span class="badge-dot"></span>Pending</span>
+        <span class="badge badge-rejected"><span class="badge-dot"></span>Rejected</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="comp-group-title">Toggles (App Settings)</div>
+      <div class="comp-row" style="flex-direction:column;align-items:flex-start;gap:12px;">
+        <div class="toggle-wrap"><button class="toggle on" onclick="this.classList.toggle('on')"></button><span class="toggle-label">Compact Sidebar</span></div>
+        <div class="toggle-wrap"><button class="toggle on" onclick="this.classList.toggle('on')"></button><span class="toggle-label">Task Count Badges</span></div>
+        <div class="toggle-wrap"><button class="toggle" onclick="this.classList.toggle('on')"></button><span class="toggle-label">Dense Table Rows</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="comp-group-title">Progress Bars</div>
+      <div style="display:flex;flex-direction:column;gap:20px;max-width:400px;">
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Tasks Complete</span><span style="color:#7C3AED;">8 / 12</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:66%;"></div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Payroll Run Progress</span><span style="color:#7C3AED;">85%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:85%;background:linear-gradient(90deg,#7C3AED,#A78BFA);"></div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Hours This Week</span><span style="color:#10B981;">34 / 40 hrs</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:85%;background:linear-gradient(90deg,#10B981,#A78BFA);"></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Glassmorphism -->
+<section id="glass">
+  <div class="section-label">06 — Visual</div>
+  <h2 class="section-title">Glassmorphism Rules</h2>
+  <p class="section-sub">Glass is our primary surface material. Every card, modal, sidebar, and overlay uses it. These rules keep it consistent.</p>
+  <div class="glass-rules">
+    <div class="rule-card rule-do">
+      <div class="rule-tag">✓ Do</div>
+      <ul>
+        <li>Use <code>backdrop-filter: blur(24px)</code> minimum</li>
+        <li>Light glass: <code>rgba(255,255,255,0.60)</code> background</li>
+        <li>Dark glass: <code>rgba(255,255,255,0.06)</code> on dark bg</li>
+        <li>Border: <code>rgba(255,255,255,0.85)</code> light / <code>rgba(255,255,255,0.12)</code> dark</li>
+        <li>Shadow: <code>0 8px 32px rgba(124,58,237,0.10)</code></li>
+        <li>Always apply on a gradient or textured background</li>
+        <li>Border radius: 22px for cards, 9999px for pills</li>
+      </ul>
+    </div>
+    <div class="rule-card rule-dont">
+      <div class="rule-tag">✗ Don't</div>
+      <ul>
+        <li>Never nest glass cards inside glass cards</li>
+        <li>Never use glass on a pure white or flat background</li>
+        <li>Never reduce blur below 16px</li>
+        <li>Never use glass without a border</li>
+        <li>Never make glass opacity above 0.75 (loses the effect)</li>
+        <li>Never stack more than 2 glass layers</li>
+        <li>Never use glass without checking contrast on content inside</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Imagery -->
+<section id="imagery">
+  <div class="section-label">07 — Voice</div>
+  <h2 class="section-title">Imagery Direction</h2>
+  <p class="section-sub">Every visual should feel purposeful, modern, and human — like a mission control screen with warmth.</p>
+  <div class="story-grid">
+    <div class="story-card">
+      <div class="story-card-title">Photography Style</div>
+      <div class="story-card-body">Clean desk setups, diverse teams collaborating, dashboard screens on modern hardware. Natural light, neutral tones. Never stock-photo clichés. Avoid generic handshake imagery.</div>
+    </div>
+    <div class="story-card">
+      <div class="story-card-title">Illustration Style</div>
+      <div class="story-card-body">Minimal line-art data visualizations, gradient-filled abstract shapes. Not cartoonish. Inspired by Notion, Linear, and modern SaaS dashboards. Purposeful and data-driven.</div>
+    </div>
+    <div class="story-card">
+      <div class="story-card-title">Icons</div>
+      <div class="story-card-body">Lucide icon style — 2px stroke, rounded caps, 24px grid. Active state gets purple fill or subtle glow. Use sparingly — one icon per UI label, not as decoration.</div>
+    </div>
+    <div class="story-card">
+      <div class="story-card-title">Animation</div>
+      <div class="story-card-body">Subtle entrance fades (0.2s ease). No aggressive motion. Dashboard data loads with a stagger. Sidebar transitions: 0.2s ease. Never use bouncing or looping decorative animations in the app.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Tone of Voice -->
+<section id="tone">
+  <div class="section-label">08 — Voice</div>
+  <h2 class="section-title">Tone of Voice</h2>
+  <p class="section-sub">We speak like a knowledgeable ops partner — direct, warm, and respectful of the user's time.</p>
+  <div class="tone-grid">
+    <div class="tone-card">
+      <div class="tone-adj">Direct</div>
+      <div class="tone-row">
+        <div class="tone-do">✓ "Your payroll run is ready to submit"</div>
+        <div class="tone-dont">✗ "Payroll processing status: pending"</div>
+      </div>
+      <div class="tone-row">
+        <div class="tone-do">✓ "3 leave requests need your approval"</div>
+        <div class="tone-dont">✗ "Pending approval items: 3"</div>
+      </div>
+    </div>
+    <div class="tone-card">
+      <div class="tone-adj">Human</div>
+      <div class="tone-row">
+        <div class="tone-do">✓ "Alex has 3 leave days left this year"</div>
+        <div class="tone-dont">✗ "Remaining leave balance: 3 units"</div>
+      </div>
+      <div class="tone-row">
+        <div class="tone-do">✓ "Sara clocked in at 9:02 AM"</div>
+        <div class="tone-dont">✗ "Employee check-in recorded: 09:02"</div>
+      </div>
+    </div>
+    <div class="tone-card">
+      <div class="tone-adj">Empowering</div>
+      <div class="tone-row">
+        <div class="tone-do">✓ "Your team hit 100% attendance this week!"</div>
+        <div class="tone-dont">✗ "Attendance rate: 100%"</div>
+      </div>
+      <div class="tone-row">
+        <div class="tone-do">✓ "Payroll sent — your team gets paid on time"</div>
+        <div class="tone-dont">✗ "Payroll run executed successfully"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Do's & Don'ts -->
+<section id="dos">
+  <div class="section-label">09 — Guidelines</div>
+  <h2 class="section-title">Do's &amp; Don'ts</h2>
+  <p class="section-sub">Rules for keeping the WorkPulse Pro brand consistent across every touchpoint.</p>
+  <div class="dd-grid">
+    <div class="dd-do">
+      <div class="dd-col-title">✓ Do</div>
+      <div class="dd-item"><div class="dd-icon">✓</div><div class="dd-text">Use Inter for all headings and the wordmark, always at 700 or 800 weight</div></div>
+      <div class="dd-item"><div class="dd-icon">✓</div><div class="dd-text">Use the purple→deep gradient on primary CTAs, active states, and the logo icon</div></div>
+      <div class="dd-item"><div class="dd-icon">✓</div><div class="dd-text">Use JetBrains Mono for employee IDs, payroll amounts, stat numbers, and timestamps</div></div>
+      <div class="dd-item"><div class="dd-icon">✓</div><div class="dd-text">Apply glassmorphism on gradient backgrounds so the blur effect is visible</div></div>
+      <div class="dd-item"><div class="dd-icon">✓</div><div class="dd-text">Reserve dark hero backgrounds (#1E1B4B → #312E81) for landing pages and auth screens</div></div>
+      <div class="dd-item"><div class="dd-icon">✓</div><div class="dd-text">Use #10B981 for approved/success states, #F59E0B for pending, #EF4444 for rejected</div></div>
+      <div class="dd-item"><div class="dd-icon">✓</div><div class="dd-text">Write in second person — "your team", "your payroll", "you have 3 approvals"</div></div>
+    </div>
+    <div class="dd-dont">
+      <div class="dd-col-title">✗ Don't</div>
+      <div class="dd-item"><div class="dd-icon">✗</div><div class="dd-text">Don't use Sora, DM Sans, or any font other than Inter and JetBrains Mono</div></div>
+      <div class="dd-item"><div class="dd-icon">✗</div><div class="dd-text">Don't use the gradient on body text — only headings, display text, or stats</div></div>
+      <div class="dd-item"><div class="dd-icon">✗</div><div class="dd-text">Don't use dark auth theme on authenticated app screens after login</div></div>
+      <div class="dd-item"><div class="dd-icon">✗</div><div class="dd-text">Don't place the logo on busy backgrounds without a glass or frosted backdrop</div></div>
+      <div class="dd-item"><div class="dd-icon">✗</div><div class="dd-text">Don't use more than 3 accent colors in a single screen or layout</div></div>
+      <div class="dd-item"><div class="dd-icon">✗</div><div class="dd-text">Don't use clinical, cold, or HR-jargon language — avoid "compliance", "headcount", "utilization rate"</div></div>
+      <div class="dd-item"><div class="dd-icon">✗</div><div class="dd-text">Don't use solid flat backgrounds where a soft gradient was specified</div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+  // Active sidebar link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.sidebar nav a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const match = document.querySelector(`.sidebar nav a[href="#${e.target.id}"]`);
+        if (match) match.classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
