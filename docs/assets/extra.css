@@ -1,0 +1,18 @@
+/* WorkPulse Pro brand colors */
+:root {
+  --md-primary-fg-color: #7C3AED;
+  --md-primary-fg-color--light: #A78BFA;
+  --md-primary-fg-color--dark: #1E1B4B;
+  --md-accent-fg-color: #7C3AED;
+}
+
+/* Logo text in nav */
+.md-header__title {
+  font-weight: 800;
+}
+
+/* Admonition colors */
+.md-typeset .admonition.tip,
+.md-typeset details.tip {
+  border-color: #7C3AED;
+}
